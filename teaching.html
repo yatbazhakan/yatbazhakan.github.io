@@ -16,14 +16,14 @@ body_class: teaching-page
     <span aria-hidden="true">/</span>
     <span>Teaching</span>
   </p>
-  <p class="kicker" style="color: var(--accent); margin-bottom: 10px;">Associate Fellow of Advance HE (AFHEA) &middot; PR307078</p>
+  <p class="kicker subhero__kicker">Associate Fellow of Advance HE (AFHEA) &middot; PR307078</p>
   <h1 id="teaching-hero-title" class="subhero__title">Teaching &amp; Mentorship</h1>
   <p class="subhero__deck">
     Module design, lecture delivery, and laboratory instruction across postgraduate and undergraduate engineering programmes at <strong>Queen's University Belfast</strong>, <strong>University of Warwick</strong>, and <strong>Middle East Technical University</strong>.
   </p>
   <div class="subhero__ctas">
     <a class="btn" href="#appointments">Teaching appointments &darr;</a>
-    <a class="btn btn--ghost" href="{{ '/phd/#supervision-track-record' | relative_url }}">Supervised students &rarr;</a>
+    <a class="btn btn--ghost" href="#supervision">Supervised students &darr;</a>
   </div>
 </section>
 
@@ -40,14 +40,14 @@ body_class: teaching-page
     <li class="problem">
       <span class="problem__num" aria-hidden="true">0{{ forloop.index }}</span>
       <div class="problem__body">
-        <h3 class="problem__title">{{ inst.institution }} <span class="kicker" style="margin-left: 8px;">{{ inst.period }}</span></h3>
+        <h3 class="problem__title">{{ inst.institution }} <span class="kicker teaching-period">{{ inst.period }}</span></h3>
         {%- for r in inst.roles %}
-        <div style="margin-top: 16px;">
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 6px;">
-            <strong style="font-size: 1.05rem; color: var(--ink);">{{ r.title }}</strong>
+        <div class="teaching-role">
+          <div class="teaching-role__head">
+            <strong class="teaching-role__title">{{ r.title }}</strong>
             {%- if r.badge %}<span class="status-pill">{{ r.badge }}</span>{% endif %}
           </div>
-          <p style="color: var(--ink-2); max-width: 44rem;">{{ r.description }}</p>
+          <p class="teaching-role__desc">{{ r.description }}</p>
           {%- if r.items %}
           <ul class="bullet-list">
             {%- for it in r.items %}<li>{{ it }}</li>{% endfor -%}

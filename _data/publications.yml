@@ -15,6 +15,7 @@
   lane: xai
   tags: "sensing"
   area: "AI Platforms / NLP"
+  thread: true
   key: zhadigerai2026
   tldr: "A bilingual Software-as-a-Service AI platform integrating speech and language processing pipelines for Kazakh and English."
   links:

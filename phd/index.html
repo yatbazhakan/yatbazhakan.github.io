@@ -5,8 +5,6 @@ seo_title: "PhD in Autonomous Systems & AI | October 2027 Entry | Queen's Univer
 description: "October 2027 PhD project opportunities (EEECS27/HY1 & EEECS27/YH2), competitive DfE/EPSRC studentships, and doctoral supervision in Autonomous Systems, Trustworthy Foundation Models, and Robust Perception by Dr. Hakan Yekta Yatbaz at Queen's University Belfast (QUB EEECS)."
 keywords: "PhD in Autonomous Systems, PhD Artificial Intelligence Queen's University Belfast, EEECS27/HY1, EEECS27/YH2, DfE EPSRC Studentships Northern Ireland, QUB EEECS PhD, PhD Supervisor Belfast, AI Safety PhD, Common Travel Area Irish Students PhD, Vision-Language Models PhD, Computer Vision PhD UK"
 jsonld: phd-schema.html
-redirect_from:
-  - /supervision.html
 body_class: phd-page
 ---
 {%- assign a = site.author -%}
@@ -18,18 +16,22 @@ body_class: phd-page
     <span aria-hidden="true">/</span>
     <span>PhD &amp; Collaborate</span>
   </p>
-  <p class="kicker" style="color: var(--accent); margin-bottom: 10px;">EPIC Research Cluster &middot; School of EEECS &middot; Queen's University Belfast</p>
+  <p class="kicker subhero__kicker">EPIC Research Cluster &middot; School of EEECS &middot; Queen's University Belfast</p>
   <h1 id="phd-hero-title" class="subhero__title">PhD in Autonomous Systems &amp; Trustworthy AI</h1>
   <p class="subhero__deck">
     Recruiting doctoral researchers for <strong>October 2027 entry</strong> (apply by <strong>5 February 2027</strong>), with competitive <strong>DfE / EPSRC studentships</strong> (~&pound;21,805/yr tax-free + 100% Home fees) available. Welcoming applications from UK and <strong>Republic of Ireland (Home status)</strong> candidates, as well as a select international pool.
   </p>
   <div class="subhero__ctas">
     <a class="btn" href="#openings">October 2027 projects &darr;</a>
-    <a class="btn btn--ghost" href="#funding">Studentships &amp; eligibility &darr;</a>
-    <a class="btn btn--ghost" href="#strands">Research strands &darr;</a>
     <a class="btn btn--ghost" href="#apply">How to apply &darr;</a>
-    <a class="btn btn--ghost" href="#faq">Admissions FAQ &darr;</a>
   </div>
+  <nav class="subhero__jump" aria-label="On this page">
+    <span class="subhero__jump-lbl">Jump to:</span>
+    <a href="#funding">Studentships &amp; eligibility</a>
+    <a href="#strands">Research strands</a>
+    <a href="#approach">Supervision</a>
+    <a href="#faq">Admissions FAQ</a>
+  </nav>
 </section>
 
 <!-- ==================== 01. OPEN PHD PROJECTS (OCTOBER 2027) ==================== -->
@@ -42,7 +44,7 @@ body_class: phd-page
 
   <div class="hang">
     <aside class="hang__margin">
-      <p class="kicker" style="line-height: 1.6; text-transform: none; letter-spacing: 0; font-family: var(--font-sans); font-size: var(--fs-sm);">Quote the exact project reference code (<code>EEECS27/HY1</code> or <code>EEECS27/YH2</code>) when emailing or applying via the QUB portal.</p>
+      <p class="margin-note">Quote the exact project reference code (<code>EEECS27/HY1</code> or <code>EEECS27/YH2</code>) when emailing or applying via the QUB portal.</p>
     </aside>
     <div class="hang__main">
       <div class="phd-call-bar">
@@ -60,7 +62,13 @@ body_class: phd-page
         {%- for post in site.data.phd_posts %}
         <article class="phd-post" id="post-{{ post.code | slugify }}">
           <div class="phd-post__meta">
-            <span class="phd-post__code">{{ post.code }}</span>
+            <span class="phd-post__code-group">
+              <span class="phd-post__code" id="code-{{ post.code | slugify }}">{{ post.code }}</span>
+              <button class="btn-icon btn-icon--xs copy-btn" type="button" data-copy="#code-{{ post.code | slugify }}" data-copy-msg="Copied project code {{ post.code }}" aria-label="Copy project code {{ post.code }}">
+                <svg class="icon copy-btn__copy" width="14" height="14" aria-hidden="true" focusable="false"><use href="{{ '/assets/icons/sprite.svg#copy' | relative_url }}"/></svg>
+                <svg class="icon copy-btn__done" width="14" height="14" aria-hidden="true" focusable="false"><use href="{{ '/assets/icons/sprite.svg#check' | relative_url }}"/></svg>
+              </button>
+            </span>
             <span class="phd-post__track">{{ post.track }}</span>
           </div>
           <h3 class="phd-post__title">
@@ -115,7 +123,7 @@ body_class: phd-page
 
   <div class="hang">
     <aside class="hang__margin">
-      <p class="kicker" style="line-height: 1.6; text-transform: none; letter-spacing: 0; font-family: var(--font-sans); font-size: var(--fs-sm);">UK and Republic of Ireland nationals qualify for Home studentship status at Queen's University Belfast.</p>
+      <p class="margin-note">UK and Republic of Ireland nationals qualify for Home studentship status at Queen's University Belfast.</p>
     </aside>
     <div class="hang__main teaser-grid">
       <article class="card-progress">
@@ -265,7 +273,7 @@ body_class: phd-page
     <div class="hang__main">
       <div class="contact">
         <div class="contact__mail">
-          <a class="contact__email" id="phd-contact-email" href="mailto:{{ a.email }}?subject=%5BPhD%202027%20-%20EEECS27%2FHY1%5D%20">{{ a.email }}</a>
+          <a class="contact__email" id="phd-contact-email" href="mailto:{{ a.email }}?subject=%5BPhD%202027%20Enquiry%5D%20">{{ a.email }}</a>
           <button class="btn-icon copy-btn" type="button" data-copy="#phd-contact-email" data-copy-msg="Email address copied" aria-label="Copy email address">
             <svg class="icon copy-btn__copy" width="16" height="16" aria-hidden="true" focusable="false"><use href="{{ '/assets/icons/sprite.svg#copy' | relative_url }}"/></svg>
             <svg class="icon copy-btn__done" width="16" height="16" aria-hidden="true" focusable="false"><use href="{{ '/assets/icons/sprite.svg#check' | relative_url }}"/></svg>

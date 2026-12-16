@@ -11,7 +11,7 @@
   {%- else -%}{%- assign type_label = pub.type | capitalize -%}
 {%- endcase -%}
 <article class="pub" id="pub-{{ pub.key }}"
-  {%- if pub.thread %} data-thread{% endif %}
+  {%- if pub.thread and include.no_thread != true %} data-thread{% endif %}
   data-key="{{ pub.key }}"
   data-short="{{ pub.short | default: pub.title }}"
   data-date="{{ pub.date | default: pub.year }}"

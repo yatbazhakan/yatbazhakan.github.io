@@ -116,23 +116,31 @@ function initMenu() {
 
 /* ---------- Scrollspy: mark the nav link of the section in the middle of the viewport ---------- */
 function initScrollspy() {
-  const links = $$('.site-nav__link').filter((a) => {
+  const hashLinks = $$('.site-nav__link').filter((a) => {
     const url = new URL(a.href, location.href);
     return url.pathname === location.pathname && url.hash.length > 1;
   });
   const map = new Map();
-  links.forEach((a) => { const sec = document.getElementById(new URL(a.href).hash.slice(1)); if (sec) map.set(sec, a); });
-  if (!map.size || !('IntersectionObserver' in window)) return;
+  hashLinks.forEach((a) => {
+    const sec = document.getElementById(new URL(a.href).hash.slice(1));
+    if (sec) map.set(sec, a);
+  });
+  const collabSec = document.getElementById('collaborate');
+  const phdLink = $('.site-nav__link--cta');
+  if (collabSec && phdLink && location.pathname === '/') map.set(collabSec, phdLink);
+
+  const spyLinks = [...new Set([...hashLinks, ...(collabSec && phdLink && location.pathname === '/' ? [phdLink] : [])])];
+  const sections = $$('main section[id]');
+  if (!map.size || !sections.length || !('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (!en.isIntersecting) return;
-      links.forEach((a) => a.removeAttribute('aria-current'));
-      map.get(en.target).setAttribute('aria-current', 'true');
+      spyLinks.forEach((a) => a.removeAttribute('aria-current'));
+      const active = map.get(en.target);
+      if (active) active.setAttribute('aria-current', 'true');
     });
   }, { rootMargin: '-40% 0px -55% 0px' });
-  map.forEach((_, sec) => io.observe(sec));
-  const hero = $('#top');
-  if (hero) new IntersectionObserver(([en]) => { if (en.isIntersecting) links.forEach((a) => a.removeAttribute('aria-current')); }, { rootMargin: '-40% 0px -55% 0px' }).observe(hero);
+  sections.forEach((sec) => io.observe(sec));
 }
 
 /* ---------- Reveal: section heads and plates rise in once ---------- */
@@ -140,30 +148,50 @@ function initReveal() {
   const els = $$('.reveal');
   if (!els.length || prefersReducedMotion() || !('IntersectionObserver' in window)) return;
   document.documentElement.classList.add('reveal-on');
+  const revealVisible = () => {
+    const vh = innerHeight;
+    els.forEach((el) => {
+      if (!el.classList.contains('is-in') && el.getBoundingClientRect().top < vh) el.classList.add('is-in');
+    });
+  };
+  const revealHash = () => {
+    if (!location.hash || location.hash.length < 2) return;
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!target) return;
+    $$('.reveal', target).forEach((el) => el.classList.add('is-in'));
+    requestAnimationFrame(revealVisible);
+  };
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  }, { rootMargin: '0px', threshold: 0.01 });
   els.forEach((el) => io.observe(el));
+  revealVisible();
+  revealHash();
+  addEventListener('hashchange', revealHash);
   reduceMotionMQ.addEventListener('change', (e) => { if (e.matches) els.forEach((el) => el.classList.add('is-in')); });
 }
 
-/* ---------- Lightbox: one native <dialog>, full-size image loaded on open ---------- */
+/* ---------- Lightbox: one native <dialog>, supports full-size images & inline SVG schematics ---------- */
 function initLightbox() {
-  const triggers = $$('[data-full]');
+  const triggers = $$('[data-full], [data-svg-lightbox]');
   if (!triggers.length || typeof HTMLDialogElement !== 'function') return;
-  let dlg, img, cap, opener;
+  let dlg, mat, img, cap, opener;
   const build = () => {
     dlg = document.createElement('dialog');
     dlg.className = 'lightbox';
     dlg.setAttribute('aria-label', 'Enlarged figure');
     dlg.innerHTML = `<figure class="lightbox__figure"><div class="lightbox__scroll"><div class="lightbox__mat"><img class="lightbox__img" alt=""></div></div><figcaption class="lightbox__cap"></figcaption></figure><button class="lightbox__close" type="button" aria-label="Close enlarged figure">${icon('x', 20)}</button>`;
     document.body.append(dlg);
+    mat = $('.lightbox__mat', dlg);
     img = $('.lightbox__img', dlg);
     cap = $('.lightbox__cap', dlg);
     $('.lightbox__close', dlg).addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.classList.contains('lightbox__figure')) dlg.close(); });
     dlg.addEventListener('close', () => {
       document.documentElement.classList.remove('has-lightbox');
+      mat.classList.remove('lightbox__mat--svg');
+      mat.querySelector('.lightbox__svg')?.remove();
+      img.hidden = false;
       img.removeAttribute('src');
       opener?.focus();
     });
@@ -171,9 +199,22 @@ function initLightbox() {
   const open = (trigger) => {
     if (!dlg) build();
     opener = trigger;
-    const thumb = trigger.querySelector('img');
-    img.alt = thumb ? thumb.alt : (trigger.getAttribute('aria-label') || '').replace(/^Enlarge figure:\s*/, '');
-    img.src = trigger.dataset.full;
+    mat.querySelector('.lightbox__svg')?.remove();
+    if (trigger.hasAttribute('data-svg-lightbox')) {
+      const srcSvg = trigger.querySelector('svg.schematic__svg');
+      if (!srcSvg) return;
+      const clone = srcSvg.cloneNode(true);
+      clone.classList.add('lightbox__svg');
+      img.hidden = true;
+      mat.classList.add('lightbox__mat--svg');
+      mat.append(clone);
+    } else {
+      img.hidden = false;
+      mat.classList.remove('lightbox__mat--svg');
+      const thumb = trigger.querySelector('img');
+      img.alt = thumb ? thumb.alt : (trigger.getAttribute('aria-label') || '').replace(/^Enlarge figure:\s*/, '');
+      img.src = trigger.dataset.full;
+    }
     cap.textContent = trigger.dataset.caption || '';
     cap.hidden = !cap.textContent;
     document.documentElement.classList.add('has-lightbox');
@@ -181,7 +222,7 @@ function initLightbox() {
     $('.lightbox__close', dlg).focus();
   };
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-full]');
+    const t = e.target.closest('[data-full], [data-svg-lightbox]');
     if (!t || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     open(t);
@@ -215,49 +256,61 @@ function initCopy() {
   });
 }
 
-/* ---------- Publication filters: topic chips + first-author switch, mirrored to the URL ---------- */
+/* ---------- Publication filters: topic chips + first-author switch + search, mirrored to URL ---------- */
 function initPubFilters() {
   const controls = $('[data-pub-controls]');
   const list = $('[data-pub-list]');
   if (!controls || !list) return;
   const chips = $$('.chip[data-topic]', controls);
   const sw = $('[data-first-author-switch]', controls);
+  const search = $('[data-pub-search]', controls);
   const status = $('[data-pub-status]', controls);
   const pubs = $$('.pub', list);
   const years = $$('.pub-year', list);
   const TOPICS = chips.map((c) => c.dataset.topic);
   const tagsOf = (p) => (p.dataset.tags || '').split(/\s+/);
-  const matches = (p, topic, first) => (topic === 'all' || tagsOf(p).includes(topic)) && (!first || p.hasAttribute('data-first-author'));
+  const textOf = new Map(pubs.map((p) => [p, (p.textContent + ' ' + (p.dataset.date || '')).toLowerCase()]));
+  const matches = (p, topic, first, q) =>
+    (topic === 'all' || tagsOf(p).includes(topic)) &&
+    (!first || p.hasAttribute('data-first-author')) &&
+    (!q || textOf.get(p).includes(q));
 
-  const state = { topic: 'all', first: false };
+  const state = { topic: 'all', first: false, q: '' };
   const params = new URLSearchParams(location.search);
   if (TOPICS.includes(params.get('topic'))) state.topic = params.get('topic');
   state.first = params.get('first') === '1';
+  if (search && params.get('q')) { state.q = params.get('q').trim().toLowerCase(); search.value = params.get('q'); }
 
   const render = (writeURL) => {
     let shown = 0;
-    pubs.forEach((p) => { const ok = matches(p, state.topic, state.first); p.hidden = !ok; if (ok) shown++; });
+    pubs.forEach((p) => { const ok = matches(p, state.topic, state.first, state.q); p.hidden = !ok; if (ok) shown++; });
     years.forEach((y) => { y.hidden = !$$('.pub', y).some((p) => !p.hidden); });
     chips.forEach((c) => {
       c.setAttribute('aria-pressed', String(c.dataset.topic === state.topic));
-      const n = pubs.filter((p) => matches(p, c.dataset.topic, state.first)).length;
+      const n = pubs.filter((p) => matches(p, c.dataset.topic, state.first, state.q)).length;
       const count = $('[data-count]', c); if (count) count.textContent = n;
     });
     sw?.setAttribute('aria-checked', String(state.first));
-    if (status) status.textContent = shown ? `Showing ${shown} of ${pubs.length} publication${pubs.length === 1 ? '' : 's'}` : 'No publications match these filters. Choose All or turn off First-author only.';
+    if (status) status.textContent = shown ? `Showing ${shown} of ${pubs.length} publication${pubs.length === 1 ? '' : 's'}` : 'No publications match these filters. Clear search, choose All, or turn off First-author only.';
     if (writeURL) {
       const u = new URL(location.href);
       state.topic === 'all' ? u.searchParams.delete('topic') : u.searchParams.set('topic', state.topic);
       state.first ? u.searchParams.set('first', '1') : u.searchParams.delete('first');
+      state.q ? u.searchParams.set('q', state.q) : u.searchParams.delete('q');
       history.replaceState(history.state, '', u);
     }
   };
   chips.forEach((c) => c.addEventListener('click', () => { state.topic = c.dataset.topic; render(true); }));
   sw?.addEventListener('click', () => { state.first = !state.first; render(true); });
+  search?.addEventListener('input', () => { state.q = search.value.trim().toLowerCase(); render(true); });
 
   const reveal = (hash) => {
     const target = hash && hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
-    if (target && target.classList.contains('pub') && target.hidden) { state.topic = 'all'; state.first = false; render(true); }
+    if (target && target.classList.contains('pub') && target.hidden) {
+      state.topic = 'all'; state.first = false; state.q = '';
+      if (search) search.value = '';
+      render(true);
+    }
   };
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href*="#pub-"]');

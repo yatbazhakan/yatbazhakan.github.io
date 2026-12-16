@@ -180,7 +180,7 @@ function init() {
   function declutter() {
     const seen = [];
     all.forEach((n) => {
-      if (!n.el || n.el.classList.contains('tl__node--quiet')) return;
+      if (!n.el) return;
       const t = n.el.querySelector('.tl__label');
       let ly = n.ly ?? UP;
       t.setAttribute('y', ly);

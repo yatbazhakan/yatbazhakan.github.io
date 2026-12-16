@@ -8,6 +8,19 @@ permalink: /publications.html
 body_class: pubs-page
 ---
 {%- assign a = site.author -%}
+{%- assign all_years = site.data.publications | map: "year" | uniq | sort | reverse -%}
+{%- assign min_year = all_years | last -%}
+{%- assign count_introspection = 0 -%}
+{%- assign count_autonomous = 0 -%}
+{%- assign count_sensing = 0 -%}
+{%- assign count_journal = 0 -%}
+{%- for p in site.data.publications -%}
+  {%- assign t = p.tags | default: p.topic -%}
+  {%- if t contains "introspection" -%}{%- assign count_introspection = count_introspection | plus: 1 -%}{%- endif -%}
+  {%- if t contains "autonomous" -%}{%- assign count_autonomous = count_autonomous | plus: 1 -%}{%- endif -%}
+  {%- if t contains "sensing" -%}{%- assign count_sensing = count_sensing | plus: 1 -%}{%- endif -%}
+  {%- if t contains "journal" -%}{%- assign count_journal = count_journal | plus: 1 -%}{%- endif -%}
+{%- endfor -%}
 
 <!-- ==================== SUBHERO ==================== -->
 <section class="subhero wrap" aria-labelledby="pubs-hero-title">
@@ -16,10 +29,10 @@ body_class: pubs-page
     <span aria-hidden="true">/</span>
     <span>Publications</span>
   </p>
-  <p class="kicker" style="color: var(--accent); margin-bottom: 10px;">Peer-Reviewed Bibliography &middot; 2019 &ndash; Present</p>
+  <p class="kicker subhero__kicker">Publications &middot; {{ min_year }} &ndash; Present</p>
   <h1 id="pubs-hero-title" class="subhero__title">Publications</h1>
   <p class="subhero__deck">
-    Journal articles, conference proceedings, and doctoral research across <strong>IEEE T-ITS</strong>, <strong>IEEE T-IV</strong>, <strong>ACM TIST</strong>, <strong>CVPRW</strong>, and <strong>IEEE ITSC</strong>. Equal contribution marked with <code>*</code>.
+    Journal articles, conference proceedings, and doctoral research across <strong>IEEE T-ITS</strong>, <strong>IEEE T-IV</strong>, <strong>ACM TIST</strong>, <strong>CVPRW</strong>, and <strong>IEEE ITSC</strong>.
   </p>
   <div class="subhero__ctas">
     <a class="btn" href="{{ a.scholar }}" target="_blank" rel="noopener">
@@ -32,14 +45,27 @@ body_class: pubs-page
 
 <!-- ==================== PUBLICATIONS LIST ==================== -->
 <section id="publications" class="section wrap" aria-label="Publications list">
-  <div class="hang">
-    <div class="hang__main pub-controls" data-pub-controls>
+  <div class="hang pub-controls-wrap" data-pub-controls>
+    <aside class="hang__margin pub-sidebar">
+      <label class="pub-search__label kicker" for="pub-search">Search bibliography</label>
+      <input class="pub-search__input" id="pub-search" type="search" placeholder="Title, venue, author, year…" autocomplete="off" data-pub-search>
+      <nav class="pub-years-nav" aria-label="Jump to publication year">
+        <span class="kicker pub-years-nav__lbl">Years</span>
+        <ul class="pub-years-nav__list">
+          {%- for y in all_years %}
+          <li><a href="#year-{{ y }}">{{ y }}</a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="hang__main pub-controls">
       <div class="chips" role="group" aria-label="Filter publications by topic">
         <button class="chip" type="button" data-topic="all" aria-pressed="true">All <span class="chip__count" data-count>{{ site.data.publications | size }}</span></button>
-        <button class="chip" type="button" data-topic="introspection" aria-pressed="false">Run-time introspection <span class="chip__count" data-count>8</span></button>
-        <button class="chip" type="button" data-topic="autonomous" aria-pressed="false">Autonomous driving <span class="chip__count" data-count>8</span></button>
-        <button class="chip" type="button" data-topic="sensing" aria-pressed="false">Multimodal &amp; IoT sensing <span class="chip__count" data-count>12</span></button>
-        <button class="chip" type="button" data-topic="journal" aria-pressed="false">Journal articles <span class="chip__count" data-count>9</span></button>
+        <button class="chip" type="button" data-topic="introspection" aria-pressed="false">Run-time introspection <span class="chip__count" data-count>{{ count_introspection }}</span></button>
+        <button class="chip" type="button" data-topic="autonomous" aria-pressed="false">Autonomous driving <span class="chip__count" data-count>{{ count_autonomous }}</span></button>
+        <button class="chip" type="button" data-topic="sensing" aria-pressed="false">Multimodal &amp; IoT sensing <span class="chip__count" data-count>{{ count_sensing }}</span></button>
+        <button class="chip" type="button" data-topic="journal" aria-pressed="false">Journal articles <span class="chip__count" data-count>{{ count_journal }}</span></button>
       </div>
       <div class="pub-controls__row">
         <button class="switch" type="button" role="switch" aria-checked="false" data-first-author-switch>
@@ -57,7 +83,7 @@ body_class: pubs-page
       {%- if p.year != current_year -%}
         {%- if current_year != nil %}</div></div>{% endif -%}
         {%- assign current_year = p.year -%}
-        <div class="pub-year hang" data-year="{{ current_year }}">
+        <div class="pub-year hang" id="year-{{ current_year }}" data-year="{{ current_year }}">
           <h3 class="pub-year__label hang__margin">{{ current_year }}</h3>
           <div class="hang__main pub-year__items">
       {%- endif -%}

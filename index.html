@@ -18,12 +18,12 @@ body_class: home
     </figure>
 
     <div class="hero__text">
-      <p class="kicker hero__overline">{{ a.role_overline }} · <a href="https://www.qub.ac.uk/">{{ a.institution }}</a></p>
+      <p class="kicker hero__overline">{{ a.title }} · <a href="https://www.qub.ac.uk/">{{ a.institution }}</a></p>
       <h1 class="hero__title" id="hero-title">{{ a.display_name | default: a.name }}</h1>
       <p class="hero__deck">I build <em>introspective</em> perception for autonomous systems that know when they are failing.</p>
       <span class="hero__rule" aria-hidden="true"></span>
       <p class="hero__bio">
-        I am a Lecturer (Assistant Professor) in Autonomous Systems in the <a href="https://www.qub.ac.uk/schools/eeecs/">School of EEECS at Queen's University Belfast</a>.
+        I am a Lecturer (Assistant Professor) in Autonomous Systems in the <a href="https://www.qub.ac.uk/schools/eeecs/">School of Electronics, Electrical Engineering and Computer Science (EEECS) at Queen's University Belfast</a>.
         My research focuses on making AI in autonomous and intelligent systems safe, reliable, and trustworthy across robust sensing, run-time monitoring and introspection, explainable representations, and cooperative autonomy.
         Before joining Queen's, I was a Postdoctoral Research Fellow at <a href="https://warwick.ac.uk/fac/sci/wmg/">WMG, University of Warwick</a> (working on the EU-funded EVENTS and Hi-Drive projects), where I also completed my PhD advised by <a href="https://scholar.google.com/citations?user=sF8B3bAAAAAJ">Dr.&nbsp;Roger Woodman</a> and <a href="https://scholar.google.com/citations?user=p3v_I8EAAAAJ">Prof.&nbsp;Mehrdad Dianati</a>.
       </p>
@@ -45,7 +45,7 @@ body_class: home
       <div class="now">
         <a class="now__link" href="{{ '/phd/#openings' | relative_url }}">
           <span class="now__label"><span class="now__dot" aria-hidden="true"></span>Oct 2027 PhD</span>
-          <span class="now__text">2 PhD projects open (<code>EEECS27/HY1</code> &amp; <code>EEECS27/YH2</code>) &middot; DfE/EPSRC studentships &middot; Apply by 5 Feb 2027<svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="{{ '/assets/icons/sprite.svg#arrow-right' | relative_url }}"/></svg></span>
+          <span class="now__text">2 PhD projects open (<code>EEECS27/HY1</code> &amp; <code>EEECS27/YH2</code>) &middot; Funded UK/ROI studentships &middot; Apply by 5 Feb 2027<svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="{{ '/assets/icons/sprite.svg#arrow-right' | relative_url }}"/></svg></span>
         </a>
       </div>
       {%- endif %}
@@ -58,7 +58,7 @@ body_class: home
 <section class="section" id="news" aria-labelledby="news-title">
   <div class="wrap">
     <header class="section-head reveal">
-      <p class="kicker section-head__kicker">01 - News</p>
+      <p class="kicker section-head__kicker">01 &mdash; News</p>
       <h2 class="section-head__title" id="news-title">Recent</h2>
     </header>
     <div class="hang">
@@ -70,32 +70,20 @@ body_class: home
             <p>{% if n.link %}<a href="{{ n.link | relative_url }}">{{ n.text }}</a>{% else %}{{ n.text }}{% endif %}</p>
           </li>
           {%- endfor %}
-          <li class="news__item">
-            <span class="news__date">Oct 2025</span>
-            <p><a href="#pub-tist2025multilayer"><b>Multi-Layer Self-Assessment with Filtering for 3D Object Detection</b></a> published in <i>ACM Transactions on Intelligent Systems and Technology (TIST)</i>.</p>
-          </li>
         </ol>
+        {%- if site.data.news.size > 5 %}
         <details class="news__more">
           <summary>Earlier news</summary>
           <ol class="news">
+            {%- for n in site.data.news offset: 5 %}
             <li class="news__item">
-              <span class="news__date">Sept 2024</span>
-              <p><a href="#pub-itsc2024integrity"><b>Integrity Monitoring of 3D Object Detection using Spatial Filtering</b></a> presented at IEEE ITSC 2024 (Edmonton, Canada).</p>
+              <span class="news__date">{{ n.date }}</span>
+              <p>{% if n.link %}<a href="{{ n.link | relative_url }}">{{ n.text }}</a>{% else %}{{ n.text }}{% endif %}</p>
             </li>
-            <li class="news__item">
-              <span class="news__date">Jun 2024</span>
-              <p><a href="#pub-cvprw2024earlylayer"><b>Early-Layer Neural Activation Monitoring for 3D Detection</b></a> presented at IEEE/CVF CVPRW 2024 (SAIAD Workshop).</p>
-            </li>
-            <li class="news__item">
-              <span class="news__date">May 2024</span>
-              <p><a href="#pub-tiv2024representations"><b>Run-Time Introspection of 2D Object Detection Using Learning Representations</b></a> published in <i>IEEE Transactions on Intelligent Vehicles (T-IV)</i>.</p>
-            </li>
-            <li class="news__item">
-              <span class="news__date">Feb 2024</span>
-              <p><a href="#pub-tits2024survey"><b>Survey on Introspection of DNN-Based Perception in Automated Driving</b></a> published in <i>IEEE Transactions on Intelligent Transportation Systems (T-ITS)</i>.</p>
-            </li>
+            {%- endfor %}
           </ol>
         </details>
+        {%- endif %}
       </div>
     </div>
   </div>
@@ -106,7 +94,7 @@ body_class: home
 <section class="section section--compact" id="throughline" aria-labelledby="throughline-title">
   <div class="wrap">
     <header class="section-head reveal">
-      <p class="kicker section-head__kicker">02 - Throughline</p>
+      <p class="kicker section-head__kicker">02 &mdash; Throughline</p>
       <h2 class="section-head__title" id="throughline-title">Sensing under noise, introspection at run time, representations that explain, autonomy that cooperates.</h2>
       <p class="section-head__deck">Each dot is a paper: from multimodal anomaly sensing to neural activation monitoring, and next, resilient cooperative autonomy.</p>
     </header>
@@ -118,7 +106,16 @@ body_class: home
       <ol class="throughline__fallback">
         {%- assign thread_pubs = site.data.publications | where: "thread", true | reverse -%}
         {%- for p in thread_pubs %}
-        <li data-lane="{{ p.lane }}"><span class="tf__year">{{ p.year }}</span> <a href="#pub-{{ p.key }}">{{ p.short }}</a> <span class="tf__meta">{{ p.short_venue }} · {{ p.lane | capitalize }}</span></li>
+        {%- if p.selected -%}{%- assign p_href = '#pub-' | append: p.key -%}{%- else -%}{%- assign p_href = '/publications.html#pub-' | append: p.key | relative_url -%}{%- endif -%}
+        <li data-thread
+            data-key="{{ p.key }}"
+            data-short="{{ p.short | default: p.title }}"
+            data-date="{{ p.date | default: p.year }}"
+            data-lane="{{ p.lane | default: 'sensing' }}"
+            {%- if p.flagship %} data-flagship{% endif %}
+            data-venue="{{ p.short_venue | default: p.venue }}"
+            data-note="{{ p.tldr | escape }}"
+            data-href="{{ p_href }}"><span class="tf__year">{{ p.year }}</span> <a class="pub__title" href="{{ p_href }}">{{ p.short }}</a> <span class="tf__meta">{{ p.short_venue }} · {{ p.lane | capitalize }}</span></li>
         {%- endfor %}
         <li data-lane="autonomy" data-status="in-progress"><span class="tf__year">2026</span> <a href="#research">Cooperative Autonomy</a> <span class="tf__meta">Direction · Autonomy</span></li>
         <li data-lane="autonomy" data-status="open"><span class="tf__year">Next</span> <a href="{{ '/phd/' | relative_url }}">Your PhD?</a> <span class="tf__meta">See open problems</span></li>
@@ -142,7 +139,7 @@ body_class: home
 <section class="section section--compact" id="experience" aria-labelledby="experience-title">
   <div class="wrap">
     <header class="section-head reveal">
-      <p class="kicker section-head__kicker">03 - Experience</p>
+      <p class="kicker section-head__kicker">03 &mdash; Experience</p>
       <h2 class="section-head__title" id="experience-title">Education and experience</h2>
     </header>
     <div class="career-block">
@@ -193,7 +190,7 @@ body_class: home
 <section class="section" id="work" aria-labelledby="work-title">
   <div class="wrap">
     <header class="section-head reveal">
-      <p class="kicker section-head__kicker">04 - Selected work</p>
+      <p class="kicker section-head__kicker">04 &mdash; Selected work</p>
       <h2 class="section-head__title" id="work-title">Three flagship works, opened up.</h2>
       <p class="section-head__deck">Architectures, key findings, and code for run-time perception monitoring and self-assessment in automated driving.</p>
     </header>
@@ -202,60 +199,63 @@ body_class: home
     <article class="feature" aria-labelledby="feature-tist25">
       <figure class="plate plate--schematic feature__plate reveal">
         <div class="plate__head"><span class="plate__num">Plate I</span><span class="badge badge--schematic">Architecture schematic</span></div>
-        <div class="plate__mat">
-          <svg class="schematic__svg" viewBox="0 0 560 250" role="img" aria-label="Multi-Layer Self-Assessment pipeline: 3D LiDAR point cloud feeds backbone layers L1, L2, L3; spatial filter masks safety-critical ROI; multi-layer activations fuse to predict frame-level perception error.">
-            <defs>
-              <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="sx-head"/></marker>
-              <marker id="arr-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="sx-head-acc"/></marker>
-            </defs>
-            <!-- LiDAR Input -->
-            <rect x="16" y="42" width="92" height="74" rx="4" class="sx-box"/>
-            <text x="62" y="72" text-anchor="middle" class="sx-label sx-label--box">3D LiDAR</text>
-            <text x="62" y="90" text-anchor="middle" class="sx-label sx-label--muted">Point Cloud</text>
-            <!-- 3D Backbone stages -->
-            <rect x="142" y="34" width="72" height="90" rx="4" class="sx-box"/>
-            <text x="178" y="64" text-anchor="middle" class="sx-label sx-label--box">Stage 1</text>
-            <text x="178" y="82" text-anchor="middle" class="sx-label sx-label--muted">Early</text>
-            <text x="178" y="100" text-anchor="middle" class="sx-label sx-label--mono">F₁</text>
+        <button class="plate__zoom" type="button" data-svg-lightbox data-caption="Plate I — Multi-layer activation extraction across early, middle, and deep 3D backbone stages combined with spatial ego-corridor filtering to flag silent 3D detection failures at run time (ACM TIST 2025)." aria-label="Enlarge figure: Multi-Layer Self-Assessment architecture schematic">
+          <span class="plate__zoom-icon" aria-hidden="true"><svg class="icon" width="14" height="14" focusable="false"><use href="{{ '/assets/icons/sprite.svg#maximize-2' | relative_url }}"/></svg></span>
+          <div class="plate__mat">
+            <svg class="schematic__svg" viewBox="0 0 560 250" role="img" aria-label="Multi-Layer Self-Assessment pipeline: 3D LiDAR point cloud feeds backbone layers L1, L2, L3; spatial filter masks safety-critical ROI; multi-layer activations fuse to predict frame-level perception error.">
+              <defs>
+                <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="sx-head"/></marker>
+                <marker id="arr-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="sx-head-acc"/></marker>
+              </defs>
+              <!-- LiDAR Input -->
+              <rect x="16" y="42" width="92" height="74" rx="4" class="sx-box"/>
+              <text x="62" y="72" text-anchor="middle" class="sx-label sx-label--box">3D LiDAR</text>
+              <text x="62" y="90" text-anchor="middle" class="sx-label sx-label--muted">Point Cloud</text>
+              <!-- 3D Backbone stages -->
+              <rect x="142" y="34" width="72" height="90" rx="4" class="sx-box"/>
+              <text x="178" y="64" text-anchor="middle" class="sx-label sx-label--box">Stage 1</text>
+              <text x="178" y="82" text-anchor="middle" class="sx-label sx-label--muted">Early</text>
+              <text x="178" y="100" text-anchor="middle" class="sx-label sx-label--mono">F₁</text>
 
-            <rect x="236" y="34" width="72" height="90" rx="4" class="sx-box"/>
-            <text x="272" y="64" text-anchor="middle" class="sx-label sx-label--box">Stage 2</text>
-            <text x="272" y="82" text-anchor="middle" class="sx-label sx-label--muted">Mid</text>
-            <text x="272" y="100" text-anchor="middle" class="sx-label sx-label--mono">F₂</text>
+              <rect x="236" y="34" width="72" height="90" rx="4" class="sx-box"/>
+              <text x="272" y="64" text-anchor="middle" class="sx-label sx-label--box">Stage 2</text>
+              <text x="272" y="82" text-anchor="middle" class="sx-label sx-label--muted">Mid</text>
+              <text x="272" y="100" text-anchor="middle" class="sx-label sx-label--mono">F₂</text>
 
-            <rect x="330" y="34" width="72" height="90" rx="4" class="sx-box"/>
-            <text x="366" y="64" text-anchor="middle" class="sx-label sx-label--box">Stage 3</text>
-            <text x="366" y="82" text-anchor="middle" class="sx-label sx-label--muted">Deep</text>
-            <text x="366" y="100" text-anchor="middle" class="sx-label sx-label--mono">F₃</text>
+              <rect x="330" y="34" width="72" height="90" rx="4" class="sx-box"/>
+              <text x="366" y="64" text-anchor="middle" class="sx-label sx-label--box">Stage 3</text>
+              <text x="366" y="82" text-anchor="middle" class="sx-label sx-label--muted">Deep</text>
+              <text x="366" y="100" text-anchor="middle" class="sx-label sx-label--mono">F₃</text>
 
-            <!-- 3D Detection Head -->
-            <rect x="436" y="46" width="108" height="66" rx="4" class="sx-box"/>
-            <text x="490" y="74" text-anchor="middle" class="sx-label sx-label--box">3D Boxes</text>
-            <text x="490" y="92" text-anchor="middle" class="sx-label sx-label--muted">Blind to OOD</text>
+              <!-- 3D Detection Head -->
+              <rect x="436" y="46" width="108" height="66" rx="4" class="sx-box"/>
+              <text x="490" y="74" text-anchor="middle" class="sx-label sx-label--box">3D Boxes</text>
+              <text x="490" y="92" text-anchor="middle" class="sx-label sx-label--muted">Unseen scenes</text>
 
-            <!-- Forward arrows -->
-            <line x1="108" y1="79" x2="140" y2="79" class="sx-line" marker-end="url(#arr-ink)"/>
-            <line x1="214" y1="79" x2="234" y2="79" class="sx-line" marker-end="url(#arr-ink)"/>
-            <line x1="308" y1="79" x2="328" y2="79" class="sx-line" marker-end="url(#arr-ink)"/>
-            <line x1="402" y1="79" x2="434" y2="79" class="sx-line" marker-end="url(#arr-ink)"/>
+              <!-- Forward arrows -->
+              <line x1="108" y1="79" x2="140" y2="79" class="sx-line" marker-end="url(#arr-ink)"/>
+              <line x1="214" y1="79" x2="234" y2="79" class="sx-line" marker-end="url(#arr-ink)"/>
+              <line x1="308" y1="79" x2="328" y2="79" class="sx-line" marker-end="url(#arr-ink)"/>
+              <line x1="402" y1="79" x2="434" y2="79" class="sx-line" marker-end="url(#arr-ink)"/>
 
-            <!-- Multi-layer tap flows -->
-            <path d="M178,124 L178,166" class="sx-flow"/>
-            <path d="M272,124 L272,166" class="sx-flow"/>
-            <path d="M366,124 L366,166" class="sx-flow"/>
+              <!-- Multi-layer tap flows -->
+              <path d="M178,124 L178,166" class="sx-flow"/>
+              <path d="M272,124 L272,166" class="sx-flow"/>
+              <path d="M366,124 L366,166" class="sx-flow"/>
 
-            <!-- Spatial ROI Filter & Multi-Layer Introspector -->
-            <rect x="116" y="166" width="298" height="58" rx="4" class="sx-box--acc"/>
-            <text x="265" y="191" text-anchor="middle" class="sx-label sx-label--acc">Multi-Layer Spatial Filtering &amp; Fusion</text>
-            <text x="265" y="209" text-anchor="middle" class="sx-label sx-label--muted">Ego-corridor ROI + cross-layer monitor</text>
+              <!-- Spatial ROI Filter & Multi-Layer Introspector -->
+              <rect x="116" y="166" width="298" height="58" rx="4" class="sx-box--acc"/>
+              <text x="265" y="191" text-anchor="middle" class="sx-label sx-label--acc">Multi-Layer Spatial Filtering &amp; Fusion</text>
+              <text x="265" y="209" text-anchor="middle" class="sx-label sx-label--muted">Ego-corridor ROI + cross-layer monitor</text>
 
-            <!-- Integrity Output -->
-            <line x1="414" y1="195" x2="434" y2="195" class="sx-flow" marker-end="url(#arr-acc)"/>
-            <rect x="436" y="166" width="108" height="58" rx="4" class="sx-box--strong"/>
-            <text x="490" y="191" text-anchor="middle" class="sx-label sx-label--acc">Integrity Alert</text>
-            <text x="490" y="209" text-anchor="middle" class="sx-label sx-label--muted">Error Flagged</text>
-          </svg>
-        </div>
+              <!-- Integrity Output -->
+              <line x1="414" y1="195" x2="434" y2="195" class="sx-flow" marker-end="url(#arr-acc)"/>
+              <rect x="436" y="166" width="108" height="58" rx="4" class="sx-box--strong"/>
+              <text x="490" y="191" text-anchor="middle" class="sx-label sx-label--acc">Integrity Alert</text>
+              <text x="490" y="209" text-anchor="middle" class="sx-label sx-label--muted">Error Flagged</text>
+            </svg>
+          </div>
+        </button>
         <figcaption class="plate__cap">Multi-layer activation extraction across early, middle, and deep 3D backbone stages combined with spatial ego-corridor filtering to flag silent 3D detection failures at run time. <span class="plate__src">ACM TIST 2025.</span></figcaption>
       </figure>
 
@@ -265,9 +265,9 @@ body_class: home
         <p class="feature__subtitle">Filtering and cross-layer activation monitoring for 3D object detection</p>
         <p class="feature__deck">Deep 3D object detectors can fail silently when encountering adverse weather, sparse point clouds, or out-of-distribution road scenes. Instead of relying on a single late feature map or miscalibrated confidence scores, this framework extracts activation signatures across multiple backbone depths and applies spatial ego-corridor filtering so the safety monitor focuses on hazards that matter to the vehicle's trajectory.</p>
         <dl class="stats">
-          <div class="stat"><dt class="stat__label">Backbone feature hierarchy</dt><dd class="stat__fig"><span class="stat__value">Multi</span><span class="stat__unit">Layer</span></dd></div>
-          <div class="stat"><dt class="stat__label">Safety-critical ROI focus</dt><dd class="stat__fig"><span class="stat__value">Spatial</span><span class="stat__unit">Filter</span></dd></div>
-          <div class="stat"><dt class="stat__label">Published in</dt><dd class="stat__fig"><span class="stat__value">ACM</span><span class="stat__unit">TIST '25</span></dd></div>
+          <div class="stat"><dt class="stat__label">Monitored backbone stages</dt><dd class="stat__fig"><span class="stat__value">3</span><span class="stat__unit">Stages</span></dd></div>
+          <div class="stat"><dt class="stat__label">Ego-corridor sensor input</dt><dd class="stat__fig"><span class="stat__value">3D</span><span class="stat__unit">LiDAR</span></dd></div>
+          <div class="stat"><dt class="stat__label">ACM journal (Vol. 17, No. 2)</dt><dd class="stat__fig"><span class="stat__value">TIST</span><span class="stat__unit">2025</span></dd></div>
         </dl>
         <div class="feature__links">
           <a class="link-arrow link-arrow--down" href="#pub-tist2025multilayer">See publication entry<svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="{{ '/assets/icons/sprite.svg#arrow-down' | relative_url }}"/></svg></a>
@@ -283,29 +283,32 @@ body_class: home
     <article class="feature feature--flip" aria-labelledby="feature-tits24">
       <figure class="plate plate--schematic feature__plate reveal">
         <div class="plate__head"><span class="plate__num">Plate II</span><span class="badge badge--schematic">Taxonomy schematic</span></div>
-        <div class="plate__mat">
-          <svg class="schematic__svg" viewBox="0 0 560 250" role="img" aria-label="Taxonomy of DNN perception introspection in automated driving: Input-level, Feature/Activation-level, and Output-level monitors feeding run-time safety mitigation.">
-            <rect x="20" y="24" width="156" height="62" rx="4" class="sx-box"/>
-            <text x="98" y="50" text-anchor="middle" class="sx-label sx-label--box">1. Input-Level</text>
-            <text x="98" y="68" text-anchor="middle" class="sx-label sx-label--muted">Sensor &amp; domain shift</text>
+        <button class="plate__zoom" type="button" data-svg-lightbox data-caption="Plate II — Unified taxonomy of DNN perception introspection in automated driving, contrasting input reconstruction, internal activation monitoring, and output uncertainty estimation (IEEE T-ITS 2024)." aria-label="Enlarge figure: DNN Perception Introspection taxonomy schematic">
+          <span class="plate__zoom-icon" aria-hidden="true"><svg class="icon" width="14" height="14" focusable="false"><use href="{{ '/assets/icons/sprite.svg#maximize-2' | relative_url }}"/></svg></span>
+          <div class="plate__mat">
+            <svg class="schematic__svg" viewBox="0 0 560 250" role="img" aria-label="Taxonomy of DNN perception introspection in automated driving: Input-level, Feature/Activation-level, and Output-level monitors feeding run-time safety mitigation.">
+              <rect x="20" y="24" width="156" height="62" rx="4" class="sx-box"/>
+              <text x="98" y="50" text-anchor="middle" class="sx-label sx-label--box">1. Input-Level</text>
+              <text x="98" y="68" text-anchor="middle" class="sx-label sx-label--muted">Sensor &amp; domain shift</text>
 
-            <rect x="202" y="24" width="156" height="62" rx="4" class="sx-box--acc"/>
-            <text x="280" y="50" text-anchor="middle" class="sx-label sx-label--acc">2. Activation-Level</text>
-            <text x="280" y="68" text-anchor="middle" class="sx-label sx-label--muted">Internal latent patterns</text>
+              <rect x="202" y="24" width="156" height="62" rx="4" class="sx-box--acc"/>
+              <text x="280" y="50" text-anchor="middle" class="sx-label sx-label--acc">2. Activation-Level</text>
+              <text x="280" y="68" text-anchor="middle" class="sx-label sx-label--muted">Internal latent patterns</text>
 
-            <rect x="384" y="24" width="156" height="62" rx="4" class="sx-box"/>
-            <text x="462" y="50" text-anchor="middle" class="sx-label sx-label--box">3. Output-Level</text>
-            <text x="462" y="68" text-anchor="middle" class="sx-label sx-label--muted">Uncertainty &amp; temporal</text>
+              <rect x="384" y="24" width="156" height="62" rx="4" class="sx-box"/>
+              <text x="462" y="50" text-anchor="middle" class="sx-label sx-label--box">3. Output-Level</text>
+              <text x="462" y="68" text-anchor="middle" class="sx-label sx-label--muted">Uncertainty &amp; temporal</text>
 
-            <path d="M98,86 L98,136 L280,136" class="sx-line"/>
-            <path d="M280,86 L280,148" class="sx-flow" marker-end="url(#arr-acc)"/>
-            <path d="M462,86 L462,136 L280,136" class="sx-line"/>
+              <path d="M98,86 L98,136 L280,136" class="sx-line"/>
+              <path d="M280,86 L280,148" class="sx-flow" marker-end="url(#arr-acc)"/>
+              <path d="M462,86 L462,136 L280,136" class="sx-line"/>
 
-            <rect x="36" y="152" width="488" height="70" rx="4" class="sx-box--strong"/>
-            <text x="280" y="180" text-anchor="middle" class="sx-label sx-label--box">Run-Time Safety &amp; Fallback Decision</text>
-            <text x="280" y="202" text-anchor="middle" class="sx-label sx-label--quote">&ldquo;Detecting when a perception network does not know what it does not know.&rdquo;</text>
-          </svg>
-        </div>
+              <rect x="36" y="152" width="488" height="70" rx="4" class="sx-box--strong"/>
+              <text x="280" y="180" text-anchor="middle" class="sx-label sx-label--box">Run-Time Safety &amp; Fallback Decision</text>
+              <text x="280" y="202" text-anchor="middle" class="sx-label sx-label--quote">&ldquo;Detecting when a perception network does not know what it does not know.&rdquo;</text>
+            </svg>
+          </div>
+        </button>
         <figcaption class="plate__cap">Unified taxonomy of DNN perception introspection in automated driving, contrasting input reconstruction, internal activation monitoring, and output uncertainty estimation. <span class="plate__src">IEEE T-ITS 2024.</span></figcaption>
       </figure>
 
@@ -331,30 +334,33 @@ body_class: home
     <article class="feature" aria-labelledby="feature-tiv24">
       <figure class="plate plate--schematic feature__plate reveal">
         <div class="plate__head"><span class="plate__num">Plate III</span><span class="badge badge--schematic">Method schematic</span></div>
-        <div class="plate__mat">
-          <svg class="schematic__svg" viewBox="0 0 560 250" role="img" aria-label="Comparison between late-layer confidence and early-layer activation representation learning for detecting missed objects.">
-            <rect x="20" y="34" width="140" height="72" rx="4" class="sx-box--acc"/>
-            <text x="90" y="62" text-anchor="middle" class="sx-label sx-label--acc">Early Activations</text>
-            <text x="90" y="82" text-anchor="middle" class="sx-label sx-label--muted">High spatial fidelity</text>
+        <button class="plate__zoom" type="button" data-svg-lightbox data-caption="Plate III — Learning compact representations from early and intermediate neural activation patterns enables faster, more reliable error detection than waiting for final detector layers (IEEE T-IV & CVPRW 2024)." aria-label="Enlarge figure: Early-Layer & Representation Introspection schematic">
+          <span class="plate__zoom-icon" aria-hidden="true"><svg class="icon" width="14" height="14" focusable="false"><use href="{{ '/assets/icons/sprite.svg#maximize-2' | relative_url }}"/></svg></span>
+          <div class="plate__mat">
+            <svg class="schematic__svg" viewBox="0 0 560 250" role="img" aria-label="Comparison between late-layer confidence and early-layer activation representation learning for detecting missed objects.">
+              <rect x="20" y="34" width="140" height="72" rx="4" class="sx-box--acc"/>
+              <text x="90" y="62" text-anchor="middle" class="sx-label sx-label--acc">Early Activations</text>
+              <text x="90" y="82" text-anchor="middle" class="sx-label sx-label--muted">High spatial fidelity</text>
 
-            <line x1="160" y1="70" x2="206" y2="70" class="sx-flow" marker-end="url(#arr-acc)"/>
+              <line x1="160" y1="70" x2="206" y2="70" class="sx-flow" marker-end="url(#arr-acc)"/>
 
-            <rect x="208" y="34" width="164" height="72" rx="4" class="sx-box--strong"/>
-            <text x="290" y="62" text-anchor="middle" class="sx-label sx-label--box">Representation Encoder</text>
-            <text x="290" y="82" text-anchor="middle" class="sx-label sx-label--muted">Compact latent embedding</text>
+              <rect x="208" y="34" width="164" height="72" rx="4" class="sx-box--strong"/>
+              <text x="290" y="62" text-anchor="middle" class="sx-label sx-label--box">Representation Encoder</text>
+              <text x="290" y="82" text-anchor="middle" class="sx-label sx-label--muted">Compact latent embedding</text>
 
-            <line x1="372" y1="70" x2="414" y2="70" class="sx-flow" marker-end="url(#arr-acc)"/>
+              <line x1="372" y1="70" x2="414" y2="70" class="sx-flow" marker-end="url(#arr-acc)"/>
 
-            <rect x="416" y="34" width="124" height="72" rx="4" class="sx-box--acc"/>
-            <text x="478" y="62" text-anchor="middle" class="sx-label sx-label--acc">Early Detection</text>
-            <text x="478" y="82" text-anchor="middle" class="sx-label sx-label--muted">Low-latency alert</text>
+              <rect x="416" y="34" width="124" height="72" rx="4" class="sx-box--acc"/>
+              <text x="478" y="62" text-anchor="middle" class="sx-label sx-label--acc">Early Detection</text>
+              <text x="478" y="82" text-anchor="middle" class="sx-label sx-label--muted">Low-latency alert</text>
 
-            <!-- Bottom comparison -->
-            <rect x="20" y="142" width="520" height="72" rx="4" class="sx-box"/>
-            <text x="280" y="170" text-anchor="middle" class="sx-label sx-label--box">Key Insight (IEEE T-IV &amp; CVPRW SAIAD 2024)</text>
-            <text x="280" y="192" text-anchor="middle" class="sx-label sx-label--muted">Early backbone layers retain structural cues of missed objects that deeper layers suppress.</text>
-          </svg>
-        </div>
+              <!-- Bottom comparison -->
+              <rect x="20" y="142" width="520" height="72" rx="4" class="sx-box"/>
+              <text x="280" y="170" text-anchor="middle" class="sx-label sx-label--box">Key Insight (IEEE T-IV &amp; CVPRW SAIAD 2024)</text>
+              <text x="280" y="192" text-anchor="middle" class="sx-label sx-label--muted">Early backbone layers retain structural cues of missed objects that deeper layers suppress.</text>
+            </svg>
+          </div>
+        </button>
         <figcaption class="plate__cap">Learning compact representations from early and intermediate neural activation patterns enables faster, more reliable error detection than waiting for final detector layers. <span class="plate__src">IEEE T-IV 2024 &amp; CVPRW 2024.</span></figcaption>
       </figure>
 
@@ -364,8 +370,8 @@ body_class: home
         <p class="feature__subtitle">Detecting 2D and 3D perception errors before final-layer suppression</p>
         <p class="feature__deck">Prior introspection methods almost exclusively inspect the penultimate layer of a detector—where features of missed objects have already been attenuated. Across our <i>IEEE T-IV</i> and <i>CVPRW SAIAD</i> papers, we demonstrated that early-layer neural activations and learned representation embeddings capture rich failure cues while cutting monitoring latency.</p>
         <dl class="stats">
-          <div class="stat"><dt class="stat__label">2D &amp; 3D object detection</dt><dd class="stat__fig"><span class="stat__value">2D/3D</span><span class="stat__unit">Vision &amp; LiDAR</span></dd></div>
-          <div class="stat"><dt class="stat__label">Activation tap depth</dt><dd class="stat__fig"><span class="stat__value">Early</span><span class="stat__unit">Backbone</span></dd></div>
+          <div class="stat"><dt class="stat__label">Combined citations (T-IV + CVPRW)</dt><dd class="stat__fig"><span class="stat__value">21+</span><span class="stat__unit">Citations</span></dd></div>
+          <div class="stat"><dt class="stat__label">Camera &amp; LiDAR detection</dt><dd class="stat__fig"><span class="stat__value">2D/3D</span><span class="stat__unit">Sensors</span></dd></div>
         </dl>
         <div class="feature__links">
           <a class="link-arrow link-arrow--down" href="#pub-tiv2024representations">See publication entries<svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="{{ '/assets/icons/sprite.svg#arrow-down' | relative_url }}"/></svg></a>
@@ -406,37 +412,19 @@ body_class: home
 </section>
 
 
-<!-- ===== 05 PUBLICATIONS ===== -->
+<!-- ===== 05 SELECTED PUBLICATIONS ===== -->
 <section class="section" id="publications" aria-labelledby="publications-title">
   <div class="wrap">
     <header class="section-head section-head--row reveal">
-      <p class="kicker section-head__kicker">05 - Publications</p>
-      <h2 class="section-head__title" id="publications-title">Publications</h2>
-      <a class="section-head__aside link-quiet" href="{{ a.scholar }}" target="_blank" rel="noopener">Full list on Google Scholar<svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="{{ '/assets/icons/sprite.svg#arrow-up-right' | relative_url }}"/></svg></a>
+      <p class="kicker section-head__kicker">05 &mdash; Publications</p>
+      <h2 class="section-head__title" id="publications-title">Selected publications</h2>
+      <a class="section-head__aside link-arrow link-arrow--sm" href="{{ '/publications.html' | relative_url }}">All {{ site.data.publications | size }} publications<svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="{{ '/assets/icons/sprite.svg#arrow-right' | relative_url }}"/></svg></a>
     </header>
 
-    <div class="hang">
-      <div class="hang__main pub-controls" data-pub-controls>
-        <div class="chips" role="group" aria-label="Filter publications by topic">
-          <button class="chip" type="button" data-topic="all" aria-pressed="true">All <span class="chip__count" data-count>{{ site.data.publications | size }}</span></button>
-          <button class="chip" type="button" data-topic="introspection" aria-pressed="false">Run-time introspection <span class="chip__count" data-count>8</span></button>
-          <button class="chip" type="button" data-topic="autonomous" aria-pressed="false">Autonomous driving <span class="chip__count" data-count>8</span></button>
-          <button class="chip" type="button" data-topic="sensing" aria-pressed="false">Multimodal &amp; IoT sensing <span class="chip__count" data-count>12</span></button>
-          <button class="chip" type="button" data-topic="journal" aria-pressed="false">Journal articles <span class="chip__count" data-count>9</span></button>
-        </div>
-        <div class="pub-controls__row">
-          <button class="switch" type="button" role="switch" aria-checked="false" data-first-author-switch>
-            <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
-            <span class="switch__label">First-author only</span>
-          </button>
-          <p class="pub-controls__status" aria-live="polite" data-pub-status>Showing {{ site.data.publications | size }} of {{ site.data.publications | size }} publications</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="pubs" data-pub-list>
+    <div class="pubs">
+      {%- assign selected_pubs = site.data.publications | where: "selected", true -%}
       {%- assign current_year = nil -%}
-      {%- for p in site.data.publications %}
+      {%- for p in selected_pubs %}
         {%- if p.year != current_year -%}
           {%- if current_year != nil %}</div></div>{% endif -%}
           {%- assign current_year = p.year -%}
@@ -444,9 +432,16 @@ body_class: home
             <h3 class="pub-year__label hang__margin">{{ current_year }}</h3>
             <div class="hang__main pub-year__items">
         {%- endif -%}
-        {% include pub-item.html pub=p %}
+        {% include pub-item.html pub=p no_thread=true %}
       {%- endfor -%}
       {%- if current_year != nil %}</div></div>{% endif -%}
+    </div>
+
+    <div class="hang">
+      <div class="hang__main pubs__footer">
+        <a class="btn btn--ghost" href="{{ '/publications.html' | relative_url }}">Browse &amp; filter all {{ site.data.publications | size }} publications<svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="{{ '/assets/icons/sprite.svg#arrow-right' | relative_url }}"/></svg></a>
+        <a class="link-quiet" href="{{ a.scholar }}" target="_blank" rel="noopener">Google Scholar profile<svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="{{ '/assets/icons/sprite.svg#arrow-up-right' | relative_url }}"/></svg></a>
+      </div>
     </div>
   </div>
 </section>
@@ -456,7 +451,7 @@ body_class: home
 <section class="section band" id="research" aria-labelledby="research-title">
   <div class="wrap">
     <header class="section-head reveal">
-      <p class="kicker section-head__kicker">06 - Research vision</p>
+      <p class="kicker section-head__kicker">06 &mdash; Research vision</p>
       <h2 class="section-head__title" id="research-title">Next: perception that knows its limits in shared spaces.</h2>
       <p class="section-head__deck">Where the thread leads: from single-vehicle neural activation monitors to self-assessing, cooperative multi-agent autonomy.</p>
     </header>
@@ -471,6 +466,11 @@ body_class: home
         <p class="status-pill">Strand {{ r.num }} · {{ r.lane_label }}</p>
         <h3 class="card-progress__title" id="strand-{{ r.lane }}-title">{{ r.title }}</h3>
         <p class="card-progress__text">{{ r.summary }}</p>
+        {%- if r.tags %}
+        <ul class="tags card-progress__tags">
+          {%- for t in r.tags %}<li class="tag">{{ t }}</li>{% endfor -%}
+        </ul>
+        {%- endif %}
         <p class="card-progress__cta">
           <a class="link-arrow" href="{{ '/phd/#strands' | relative_url }}">PhD project scope<span class="visually-hidden">: {{ r.title }}</span><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="{{ '/assets/icons/sprite.svg#arrow-right' | relative_url }}"/></svg></a>
         </p>
@@ -487,22 +487,28 @@ body_class: home
 <section class="section" id="collaborate" aria-labelledby="collaborate-title">
   <div class="wrap">
     <header class="section-head reveal">
-      <p class="kicker section-head__kicker">07 - PhD &amp; Collaborate</p>
+      <p class="kicker section-head__kicker">07 &mdash; PhD &amp; Collaborate</p>
       <h2 class="section-head__title" id="collaborate-title">Open problems. Let's work on them together.</h2>
-      <p class="section-head__deck">I am recruiting doctoral researchers for October 2027 entry (competitive DfE/EPSRC studentships; UK &amp; Republic of Ireland nationals qualify as Home students) and welcoming academic and industry collaborations.</p>
+      <p class="section-head__deck">I am recruiting doctoral researchers for October 2027 entry (competitive Department for the Economy (DfE) / EPSRC studentships; UK &amp; Republic of Ireland nationals qualify as Home students) and welcoming academic and industry collaborations.</p>
     </header>
 
-    <div class="hang" style="margin-bottom: var(--s-7);">
+    <div class="hang phd-openings-row">
       <aside class="hang__margin">
-        <p class="kicker" style="margin-bottom: 6px; color: var(--accent);">October 2027 Entry</p>
-        <p style="font-size: var(--fs-sm); color: var(--ink-3); line-height: 1.55;">EPIC Research Cluster &middot; School of EEECS. Apply by <strong>5 February 2027</strong>.</p>
+        <p class="kicker margin-kicker">October 2027 Entry</p>
+        <p class="margin-note">EPIC Research Cluster &middot; School of EEECS. Apply by <strong>5 February 2027</strong>.</p>
       </aside>
       <div class="hang__main">
         <div class="phd-posts-grid">
           {%- for post in site.data.phd_posts %}
           <article class="phd-post">
             <div class="phd-post__meta">
-              <span class="phd-post__code">{{ post.code }}</span>
+              <span class="phd-post__code-group">
+                <span class="phd-post__code" id="home-code-{{ post.code | slugify }}">{{ post.code }}</span>
+                <button class="btn-icon btn-icon--xs copy-btn" type="button" data-copy="#home-code-{{ post.code | slugify }}" data-copy-msg="Copied project code {{ post.code }}" aria-label="Copy project code {{ post.code }}">
+                  <svg class="icon copy-btn__copy" width="14" height="14" aria-hidden="true" focusable="false"><use href="{{ '/assets/icons/sprite.svg#copy' | relative_url }}"/></svg>
+                  <svg class="icon copy-btn__done" width="14" height="14" aria-hidden="true" focusable="false"><use href="{{ '/assets/icons/sprite.svg#check' | relative_url }}"/></svg>
+                </button>
+              </span>
               <span class="phd-post__track">{{ post.track }}</span>
             </div>
             <h3 class="phd-post__title">
@@ -527,22 +533,6 @@ body_class: home
         </div>
       </div>
     </div>
-
-    <ol class="problems problems--teaser">
-      {%- for r in site.data.research %}
-      <li class="problem">
-        <span class="problem__num" aria-hidden="true">{{ r.roman }}</span>
-        <div class="problem__body">
-          <h3 class="problem__title">
-            <a href="{{ '/phd/#strands' | relative_url }}">{{ r.title }}<svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="{{ '/assets/icons/sprite.svg#arrow-right' | relative_url }}"/></svg></a>
-          </h3>
-          <ul class="tags">
-            {%- for t in r.tags %}<li class="tag">{{ t }}</li>{% endfor -%}
-          </ul>
-        </div>
-      </li>
-      {%- endfor %}
-    </ol>
 
     <div class="hang">
       <div class="hang__main">
@@ -584,7 +574,7 @@ body_class: home
 <section class="section" id="about" aria-labelledby="about-title">
   <div class="wrap">
     <header class="section-head reveal">
-      <p class="kicker section-head__kicker">08 - Service &amp; background</p>
+      <p class="kicker section-head__kicker">08 &mdash; Service &amp; background</p>
       <h2 class="section-head__title" id="about-title">Talks, service and background</h2>
     </header>
     <div class="hang">
@@ -593,7 +583,7 @@ body_class: home
           <div class="about-block">
             <h3 class="about-block__title">Editorial &amp; Peer Review</h3>
             {%- for e in site.data.service.editorial %}
-            <p class="about-award" style="margin-top:0; margin-bottom: 12px;"><b>{{ e.role }}</b>, <i>{{ e.section }}</i> ({{ e.venue }}).</p>
+            <p class="about-award about-award--lead"><b>{{ e.role }}</b>, <i>{{ e.section }}</i> ({{ e.venue }}).</p>
             {%- endfor %}
             <ul class="tags tags--venues">
               {%- for j in site.data.service.reviewer %}

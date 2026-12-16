@@ -143,11 +143,11 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #121110; --paper-2: #1A1816; --surface: #1F1D1A; --mat: #E8E3D9;
-    --ink: #EEE9E0; --ink-2: #C2BAAD; --ink-3: #9A9184;
+    --ink: #EEE9E0; --ink-2: #C2BAAD; --ink-3: #B0A79A;
     --rule: #2F2B26; --rule-strong: #4A443C; --control-border: #6E665B;
     --accent: #F0875A; --accent-strong: #F6A884; --accent-wash: #3A2117; --on-accent: #121110;
     --code-bg: #1A1816; --header-bg: rgb(18 17 16 / .82); --scrim: rgb(18 17 16 / .78);
-    --data-focus: #D56A3B; --data-memory: #5B8CD6; --data-noise: #AE8820; --data-context: #9A9184;
+    --data-focus: #D56A3B; --data-memory: #5B8CD6; --data-noise: #AE8820; --data-context: #B0A79A;
     --badge-schematic: #D9B45A; --badge-paper: #8EB1DA; --badge-real: #8CC79A;
     --shadow-plate: 0 18px 40px -22px rgb(0 0 0 / .9);
     --shadow-plate-hover: 0 22px 44px -20px rgb(0 0 0 / .95);
@@ -159,11 +159,11 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --paper: #121110; --paper-2: #1A1816; --surface: #1F1D1A; --mat: #E8E3D9;
-  --ink: #EEE9E0; --ink-2: #C2BAAD; --ink-3: #9A9184;
+  --ink: #EEE9E0; --ink-2: #C2BAAD; --ink-3: #B0A79A;
   --rule: #2F2B26; --rule-strong: #4A443C; --control-border: #6E665B;
   --accent: #F0875A; --accent-strong: #F6A884; --accent-wash: #3A2117; --on-accent: #121110;
   --code-bg: #1A1816; --header-bg: rgb(18 17 16 / .82); --scrim: rgb(18 17 16 / .78);
-  --data-focus: #D56A3B; --data-memory: #5B8CD6; --data-noise: #AE8820; --data-context: #9A9184;
+  --data-focus: #D56A3B; --data-memory: #5B8CD6; --data-noise: #AE8820; --data-context: #B0A79A;
   --badge-schematic: #D9B45A; --badge-paper: #8EB1DA; --badge-real: #8CC79A;
   --shadow-plate: 0 18px 40px -22px rgb(0 0 0 / .9);
   --shadow-plate-hover: 0 22px 44px -20px rgb(0 0 0 / .95);

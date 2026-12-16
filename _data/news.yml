@@ -1,4 +1,4 @@
-# Recent news — newest first. The home page shows the first 6 entries.
+# Recent news — newest first. The home page shows the first 5 entries; earlier entries collapse into "Earlier news".
 # `link` is optional.
 
 - date: "Nov 2026"
@@ -12,6 +12,10 @@
 - date: "2026"
   text: "Appointed Associate Editor for Connected Mobility and Automation, Frontiers in Future Transportation."
 
+- date: "Oct 2025"
+  text: "Multi-Layer Self-Assessment with Filtering for 3D Object Detection published in ACM Transactions on Intelligent Systems and Technology (TIST)."
+  link: "/publications.html#pub-tist2025multilayer"
+
 - date: "Sept 2025"
   text: "Joined Queen's University Belfast as Lecturer in Autonomous Systems (School of EEECS)."
 
@@ -20,3 +24,19 @@
 
 - date: "Oct 2024"
   text: "Submitted PhD thesis on run-time error detection for DNN-based perception in automated driving systems."
+
+- date: "Sept 2024"
+  text: "Integrity Monitoring of 3D Object Detection using Spatial Filtering presented at IEEE ITSC 2024 (Edmonton, Canada)."
+  link: "/publications.html#pub-itsc2024integrity"
+
+- date: "Jun 2024"
+  text: "Early-Layer Neural Activation Monitoring for 3D Detection presented at IEEE/CVF CVPRW 2024 (SAIAD Workshop)."
+  link: "/publications.html#pub-cvprw2024earlylayer"
+
+- date: "May 2024"
+  text: "Run-Time Introspection of 2D Object Detection Using Learning Representations published in IEEE Transactions on Intelligent Vehicles (T-IV)."
+  link: "/publications.html#pub-tiv2024representations"
+
+- date: "Feb 2024"
+  text: "Survey on Introspection of DNN-Based Perception in Automated Driving published in IEEE Transactions on Intelligent Transportation Systems (T-ITS)."
+  link: "/publications.html#pub-tits2024survey"

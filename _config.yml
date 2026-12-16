@@ -32,11 +32,10 @@ author:
 
 # Main navigation (order matters). `highlight: true` renders as a pill CTA.
 navigation:
-  - { label: "News",         url: "/#news" }
-  - { label: "Experience",   url: "/#experience" }
   - { label: "Work",         url: "/#work" }
-  - { label: "Publications", url: "/#publications" }
+  - { label: "Publications", url: "/publications.html" }
   - { label: "Teaching",     url: "/teaching.html" }
+  - { label: "About",        url: "/#about" }
   - { label: "PhD & Collaborate", url: "/phd/", highlight: true }
 
 plugins:
